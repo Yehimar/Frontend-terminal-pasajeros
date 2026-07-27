@@ -1,0 +1,29 @@
+@import url('bootstrap/dist/css/bootstrap.min.css');
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e4e0e0;
+  color: rgb(24, 24, 24);
+  margin: 1rem 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 0.6rem;
+  background-color: #14213d;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #108b21;
+  border-radius: 0.3rem;
+}
