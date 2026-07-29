@@ -45,12 +45,12 @@ export default function Services() {
 }
 
 const Section = styled.section`
-    padding: 5rem 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+  padding: 5rem 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
 
-    .service{
+  .service {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -59,15 +59,18 @@ const Section = styled.section`
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
     border-radius: 10px;
     transition: all 0.3s ease;
-    &:hover{
-        transform: translateY(-10px);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.35);
     }
-    
-   .icon{
-     img{
-        width: 50px;
-        height: 50px;
+  } /* <-- Esta llave faltaba cerrar aquí */
+
+  .icon {
+    img {
+      width: 40px; /* Ajustado a 40px para que resalte bien */
+      height: 40px;
+      object-fit: contain;
     }
-   }
-`;
+  }
+`

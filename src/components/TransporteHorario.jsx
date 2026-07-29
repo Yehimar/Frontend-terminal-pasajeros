@@ -26,7 +26,7 @@ export default function TransporteHorarios() {
       }
     
       try {
-        await axios.post('http://localhost:3001/create/transporteHorario', {
+        await axios.post('https://backend-terminal-pasajeros.onrender.com/create/transporteHorario', {
           id_transporte: idTransporte,
           id_horario: idHorario,
         }); 
@@ -43,7 +43,7 @@ export default function TransporteHorarios() {
 
     const updateTransporteHorario = async () => {
         try {
-            await axios.put('http://localhost:3001/update/transporteHorario', {
+            await axios.put('https://backend-terminal-pasajeros.onrender.com/update/transporteHorario', {
                 id_trasnporte_horario: id,
                 id_transporte: idTransporte,
                 id_horario: idHorario
@@ -58,7 +58,7 @@ export default function TransporteHorarios() {
     }
     const deleteTransporteHorario = async (id) => {
         try {
-            await axios.delete(`http://localhost:3001/delete/transporteHorario/${id}`);
+            await axios.delete(`https://backend-terminal-pasajeros.onrender.com/delete/transporteHorario/${id}`);
             toast.success('El transporte_Horario ha sido eliminado')
             resetear();
             getTransporteHorario();
@@ -74,7 +74,7 @@ export default function TransporteHorarios() {
       };
 
     const getTransporteHorario = async () => {
-        axios.get('http://localhost:3001/transporte_horario').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/transporte_horario').then((response) => {
             setListTransporteHorario(response.data);
         });
     };
@@ -85,13 +85,13 @@ export default function TransporteHorarios() {
     }, []);
     
     const getTransporte = async () => {
-      axios.get('http://localhost:3001/transporte').then((response) => {
+      axios.get('https://backend-terminal-pasajeros.onrender.com/transporte').then((response) => {
           setListTransporte(response.data);
       });
   }; 
 
   const getHorario = async () => {
-    axios.get('http://localhost:3001/horario').then((response) => {
+    axios.get('https://backend-terminal-pasajeros.onrender.com/horario').then((response) => {
         setListHorario(response.data);
     });
 };

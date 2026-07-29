@@ -16,7 +16,7 @@ export default function Rutas() {
     const [editar, setEditar] = useState(false);
 
     const getRuta = async () => {
-        axios.get('http://localhost:3001/rutas').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/rutas').then((response) => {
             setListRutas(response.data);
         });
     };

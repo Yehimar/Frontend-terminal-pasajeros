@@ -17,20 +17,20 @@ const RouteProtected = ({ children }) => {
         setShouldRedirect(true);
         hideLoader();
         setIsChecking(false);
-      }, 3500); // ⏱ mismo tiempo que handleLogout
+      }, 3500); 
       return () => clearTimeout(timer);
     }
   }, [auth.isAuthenticated]);
 
   if (isChecking) {
-    return null; // se asume que el loader está activo visualmente
+    return null; 7
   }
 
   if (shouldRedirect) {
     return <Navigate to="/login" replace />;
   }
 
-  // Si está autenticado, renderiza el contenido
+
   return children ? children : <Outlet />;
 };
 

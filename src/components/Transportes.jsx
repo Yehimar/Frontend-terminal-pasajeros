@@ -20,7 +20,7 @@ export default function Horarios() {
 
     const addTransporte = async () => {
         try {
-            await axios.post('http://localhost:3001/create/transporte', {
+            await axios.post('https://backend-terminal-pasajeros.onrender.com/create/transporte', {
                 tipo_transporte: tipoTrasnporte,
                 placa: placa,
                 capacidad_pasajeros: capacidad,
@@ -37,7 +37,7 @@ export default function Horarios() {
 
     const updateTransporte = async () => {
         try {
-            await axios.put('http://localhost:3001/update/transporte', {
+            await axios.put('https://backend-terminal-pasajeros.onrender.com/update/transporte', {
                 id_transporte: id,
                 tipo_transporte: tipoTrasnporte,
                 placa: placa,
@@ -54,7 +54,7 @@ export default function Horarios() {
     }
     const deleteTransporte = async (id) => {
         try {
-            await axios.delete(`http://localhost:3001/delete/transporte/${id}`);
+            await axios.delete(`https://backend-terminal-pasajeros.onrender.com/delete/transporte/${id}`);
             toast.success('El transporte ha sido eliminado')
             resetear();
             getTransporte();
@@ -72,7 +72,7 @@ export default function Horarios() {
       };
 
     const getTransporte = async () => {
-        axios.get('http://localhost:3001/transporte').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/transporte').then((response) => {
             setListTransporte(response.data);
         });
     };

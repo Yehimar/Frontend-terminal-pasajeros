@@ -12,7 +12,7 @@ export default function Horarios() {
     const [listHorario, setListHorario] = useState([]);
 
     const getHorario = async () => {
-        axios.get('http://localhost:3001/horario').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/horario').then((response) => {
             setListHorario(response.data);
         });
     };

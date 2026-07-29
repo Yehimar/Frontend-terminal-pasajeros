@@ -20,7 +20,7 @@ export default function Horarios() {
 
     const addHorario = async () => {
         try {
-            await axios.post('http://localhost:3001/create/horario', {
+            await axios.post('https://backend-terminal-pasajeros.onrender.com/create/horario', {
                 hora_salida: horaSalida,
                 id_ruta: idRuta,
             }); 
@@ -36,7 +36,7 @@ export default function Horarios() {
 
     const updateHorario = async () => {
         try {
-            await axios.put('http://localhost:3001/update/horario', {
+            await axios.put('https://backend-terminal-pasajeros.onrender.com/update/horario', {
                 id_horario: id,
                 hora_salida: horaSalida,
                 id_ruta: idRuta,
@@ -51,7 +51,7 @@ export default function Horarios() {
     }
     const deleteHorario = async (id) => {
         try {
-            await axios.delete(`http://localhost:3001/delete/horario/${id}`);
+            await axios.delete(`https://backend-terminal-pasajeros.onrender.com/delete/horario/${id}`);
             toast.success('Horario eliminado!')
             resetear();
             getHorario();
@@ -72,13 +72,13 @@ export default function Horarios() {
       };
 
     const getHorario = async () => {
-        axios.get('http://localhost:3001/horario').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/horario').then((response) => {
             setListHorario(response.data);
         });
     };
 
     const getRuta = async () => {
-      axios.get('http://localhost:3001/rutas').then((response) => {
+      axios.get('https://backend-terminal-pasajeros.onrender.com/rutas').then((response) => {
           setListRutas(response.data);
       });
   };

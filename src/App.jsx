@@ -9,7 +9,7 @@ function App() {
 
   const fetchUsuarios = async () => {
     try {
-        const response = await fetch("http://localhost:3001/api/transportes", {
+        const response = await fetch("https://backend-terminal-pasajeros.onrender.com/api/transportes", {
             mode: 'cors', 
             headers: {
                 'Accept': 'application/json',

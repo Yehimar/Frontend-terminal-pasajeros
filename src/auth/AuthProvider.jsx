@@ -2,7 +2,7 @@ import { useState, useEffect, useContext, createContext} from 'react'
 import { Navigate } from 'react-router-dom'
 import { jwtDecode } from 'jwt-decode'
 
-const API_URL = 'http://localhost:3001/' 
+const API_URL = 'https://backend-terminal-pasajeros.onrender.com/' 
 
 
 const AuthContext = createContext({

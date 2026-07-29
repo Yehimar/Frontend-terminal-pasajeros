@@ -23,7 +23,7 @@ export default function Pasajeros() {
     const fetchReservas = async () => {
       try {
         if (auth.isAuthenticated) {
-          const response = await axios.get('http://localhost:3001/reservas/usuario', {
+          const response = await axios.get('https://backend-terminal-pasajeros.onrender.com/reservas/usuario', {
             headers: {
               'Authorization': `Bearer ${auth.accessToken}`
             }

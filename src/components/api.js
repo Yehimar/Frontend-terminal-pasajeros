@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { jwtDecode } from 'jwt-decode';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/';
+const API_URL = import.meta.env.VITE_API_URL || 'https://backend-terminal-pasajeros.onrender.com/';
 
 const api = axios.create({
   baseURL: API_URL,

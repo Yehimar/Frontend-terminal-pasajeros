@@ -32,7 +32,7 @@ const Reservas = ({ reservas, setReservas, setEditingReserva }) => {
 
   const handleCancelar = async (idReserva) => {
     try {
-      await axios.delete(`http://localhost:3001/reservas/${idReserva}`);
+      await axios.delete(`https://backend-terminal-pasajeros.onrender.com/reservas/${idReserva}`);
       
       setReservas(reservas.filter(reserva => reserva.id_reserva !== idReserva));
       toast.success('Reserva cancelada correctamente');

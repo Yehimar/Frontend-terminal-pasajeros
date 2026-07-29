@@ -11,12 +11,12 @@ function Navbar() {
   const { showLoader, hideLoader } = useLoader();
 
   const handleLogout = () => {
-    showLoader(); // ⏳ activa loader visual
+    showLoader(); 
   
     setTimeout(() => {
-      auth.logout();       // ⛔ se hace logout después del loader
-      hideLoader();        // 🔻 desactiva loader
-      navigate('/login');  // 🚪 redirige suavemente
+      auth.logout();       
+      hideLoader();        
+      navigate('/login');  
     }, 3500);
   };
   

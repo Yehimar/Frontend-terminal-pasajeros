@@ -36,7 +36,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
   useEffect(() => {
     const fetchRutas = async () => {
       try {
-        const response = await axios.get('http://localhost:3001/rutas');
+        const response = await axios.get('https://backend-terminal-pasajeros.onrender.com/rutas');
         setRutas(response.data);
       } catch (error) {
         console.error('Error al cargar las rutas:', error);
@@ -51,7 +51,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
     if (selectedRuta) {
       const fetchHorarios = async () => {
         try {
-          const response = await axios.get(`http://localhost:3001/horarios/${selectedRuta}`);
+          const response = await axios.get(`https://backend-terminal-pasajeros.onrender.com/horarios/${selectedRuta}`);
           setHorarios(response.data);
           setSelectedHorario('');
           setTransportes([]);
@@ -68,7 +68,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
     if (selectedHorario) {
       const fetchTransportes = async () => {
         try {
-          const response = await axios.get(`http://localhost:3001/transportes/${selectedHorario}`);
+          const response = await axios.get(`https://backend-terminal-pasajeros.onrender.com/transportes/${selectedHorario}`);
           setTransportes(response.data);
           setSelectedTransporte('');
         } catch (error) {
@@ -102,7 +102,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
         if (!editingReserva?.id_asignacion) {
           throw new Error('Falta información de la reserva a modificar');
         }
-        await axios.put(`http://localhost:3001/asignaciones/${editingReserva.id_asignacion}`, {
+        await axios.put(`https://backend-terminal-pasajeros.onrender.com/asignaciones/${editingReserva.id_asignacion}`, {
           id_ruta: selectedRuta,
           id_horario: selectedHorario,
           id_transporte: selectedTransporte,
@@ -113,7 +113,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
           }
         });
   
-        const updatedReservas = await axios.get('http://localhost:3001/reservas/usuario', {
+        const updatedReservas = await axios.get('https://backend-terminal-pasajeros.onrender.com/reservas/usuario', {
           headers: {
             'Authorization': `Bearer ${token}`
           }
@@ -131,7 +131,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
         setModoEdicion(false);
         setEditingReserva(null);
       } else {
-        await axios.post('http://localhost:3001/asignaciones', {
+        await axios.post('https://backend-terminal-pasajeros.onrender.com/asignaciones', {
           id_ruta: selectedRuta,
           id_horario: selectedHorario,
           id_transporte: selectedTransporte,
@@ -144,7 +144,7 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
       );
   
        
-      const updatedReservas = await axios.get('http://localhost:3001/reservas/usuario', {
+      const updatedReservas = await axios.get('https://backend-terminal-pasajeros.onrender.com/reservas/usuario', {
         headers: {
           'Authorization': `Bearer ${token}`
         }

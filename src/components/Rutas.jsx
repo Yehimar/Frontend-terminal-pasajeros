@@ -27,7 +27,7 @@ export default function Rutas() {
 
     const addRuta = async () => {
         try {
-            await axios.post('http://localhost:3001/create', {
+            await axios.post('https://backend-terminal-pasajeros.onrender.com/create', {
                 destino: destino,
                 duracion: duracion, 
                 distancia: distancia,
@@ -46,7 +46,7 @@ export default function Rutas() {
     }
     const updateRuta = async () => {
         try {
-            await axios.put('http://localhost:3001/update', {
+            await axios.put('https://backend-terminal-pasajeros.onrender.com/update', {
                 id: id,
                 origen: origen,
                 destino: destino,
@@ -65,7 +65,7 @@ export default function Rutas() {
     }
     const deleteRuta = async (id) => {
         try {
-            await axios.delete(`http://localhost:3001/delete/${id}`);
+            await axios.delete(`https://backend-terminal-pasajeros.onrender.com/delete/${id}`);
             toast.success('Ruta eliminada correctamente');
             resetear();
             getRuta();
@@ -84,7 +84,7 @@ export default function Rutas() {
     }
 
     const getRuta = async () => {
-        axios.get('http://localhost:3001/rutas').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/rutas').then((response) => {
             setListRutas(response.data);
         });
     };

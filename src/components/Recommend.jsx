@@ -11,8 +11,10 @@ import ruta8 from '../assets/amuayP.jpg'
 import ruta9 from '../assets/caracas.jpg'
 import ruta10 from '../assets/jada.jpeg'
 import ruta11 from '../assets/puebloN.jpg'
+import ruta12 from '../assets/Marazaibo.jpg'
+import ruta13 from '../assets/maracay.jpg'
+import ruta14 from '../assets/puertoCabello.jpg'
 import axios from 'axios';
-
 
 export default function Recommend({ setEditingReserva }) {
     const [listRutas, setListRutas] = useState([]);
@@ -43,9 +45,9 @@ export default function Recommend({ setEditingReserva }) {
             imagen: ruta4,
             descripcion: "Valencia es una ciudad venezolana ubicada en el centro del país. Es la capital del estado Carabobo y uno de los principales centros industriales y comerciales de Venezuela. Fundada en 1555 por el conquistador español Alonso Díaz Moreno, Valencia ha sido un importante centro urbano desde la época colonial."
         },
-        "Amuay":{
-            imagen: ruta8,
-            descripcion: "Amuay es una localidad costera en el estado Falcón, Venezuela. Es conocida por su puerto y su industria petrolera, especialmente la refinería de Amuay, que es una de las más grandes del país. La región también cuenta con playas y paisajes naturales."
+        "Puerto Cabello":{
+            imagen: ruta13,
+            descripcion: "Puerto Cabello es una ciudad portuaria en el estado Carabobo, Venezuela. Es uno de los principales puertos del país y un centro comercial clave. Fundada en 1528, Puerto Cabello ha sido un importante punto de entrada y salida para mercancías y personas a lo largo de su historia."
         },
         "Caracas": {
             imagen: ruta9,
@@ -71,18 +73,18 @@ export default function Recommend({ setEditingReserva }) {
             imagen: ruta3,
             descripcion: "Los Taques es una localidad en el estado Falcón, Venezuela, conocida por su belleza natural y sus playas. Es un destino turístico popular en la región y forma parte del municipio Los Taques, que incluye varias comunidades costeras."
         },
-        "Jadacaquiva":{
-            imagen: ruta10,
-            descripcion: "Jadacaquiva es una localidad en el estado Zulia, Venezuela. Es parte del municipio Mara y se encuentra cerca de la frontera con Colombia. La región es conocida por su producción agrícola y su cultura local."
+        "Maracay":{
+            imagen: ruta13,
+            descripcion: "Maracay es una ciudad en el estado Aragua, Venezuela. Es una de las ciudades más grandes del país y un importante centro económico y cultural. La ciudad es conocida por su entorno natural, su industria petrolera y su rica historia."
         },
-        "Pueblo Nuevo":{
-            imagen: ruta11,
-            descripcion: "Pueblo Nuevo es una localidad en el estado Táchira, Venezuela. Es parte del municipio San Cristóbal y se caracteriza por su ambiente tranquilo y su comunidad unida. La región es conocida por su producción agrícola y su cultura local."
+        "Maracaibo":{
+            imagen: ruta12,
+            descripcion: "Maracaibo es una ciudad en el estado Zulia, Venezuela. Es una de las ciudades más grandes del país y un importante centro económico y cultural. La ciudad es conocida por su entorno natural, su industria petrolera y su rica historia."
         }
     }
 
     const getRuta = async () => {
-        axios.get('http://localhost:3001/rutas').then((response) => {
+        axios.get('https://backend-terminal-pasajeros.onrender.com/rutas').then((response) => {
             setListRutas(response.data);
         });
     };
@@ -96,9 +98,9 @@ const tipoRuta = [
     "Rutas interurbanas",
 ]
 
-const rutasFiltradas = listRutas.filter((ruta) => ruta.tipo_ruta === active);
-
-
+const rutasFiltradas = listRutas.filter(
+  (ruta) => Number(ruta.tipo_ruta) === Number(active)
+);
 
 
 return <>
@@ -112,25 +114,38 @@ return <>
         </ul>
     </div>
 
-    <div className="lugares">
-        {rutasFiltradas.map((lugar, index) => {
-            const ruta = detallesRutas[lugar.destino] || {};
-            return <div className="lugar" key={index}>
-                <div className="image">
-                    <img src={ruta.imagen} alt={lugar.title} />
-                </div>
-                <div className="content">
-                    <h3>{lugar.destino}</h3>
-                    <p>{ruta.descripcion}</p>
-                    <div className="details">
-                        <span className="price">{lugar.precio}$</span>
-                        <span className="duration">{lugar.duracion_estimada}</span>
-                    </div>
-                    <button onClick={()=> handleReservar(lugar)} className="reservar-btn">Reservar ahora</button>
-                </div>
-            </div>
-        })}
-    </div>
+<div className="lugares">
+  {rutasFiltradas.map((lugar, index) => {
+    const destinoLimpio = lugar.destino?.trim();
+    
+    const ruta = detallesRutas[destinoLimpio] || {};
+    
+    const imagenFinal = ruta.imagen || ruta5; 
+
+    return (
+      <div className="lugar" key={index}>
+        <div className="image">
+          <img 
+            src={imagenFinal} 
+            alt={lugar.destino || 'Destino'} 
+            onError={(e) => { e.target.src = ruta5; }}
+          />
+        </div>
+        <div className="content">
+          <h3>{lugar.destino}</h3>
+          <p>{ruta.descripcion || "Descripción no disponible para este destino."}</p>
+          <div className="details">
+            <span className="price">{lugar.precio}$</span>
+            <span className="duration">{lugar.duracion_estimada}</span>
+          </div>
+          <button onClick={() => handleReservar(lugar)} className="reservar-btn">
+            Reservar ahora
+          </button>
+        </div>
+      </div>
+    );
+  })}
+</div>
 </Section>
 </>
 }

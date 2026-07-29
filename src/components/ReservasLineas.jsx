@@ -33,7 +33,7 @@ const ReservasLineas = () => {
       if (!token) throw new Error('No autorizado');
       
      
-      const response = await axios.get('http://localhost:3001/reservas/todas', {
+      const response = await axios.get('https://backend-terminal-pasajeros.onrender.com/reservas/todas', {
         headers: { Authorization: `Bearer ${token}` }
       });
       
