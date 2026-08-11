@@ -294,82 +294,97 @@ export default function Hero({ setReservas, editingReserva, setEditingReserva })
 }
 
 const Section = styled.section`
-    position: relative;
-    margin-top: 1rem;
-    withd: 100%;
-    height: auto;
-    min-height: 100vh;
-    .background{
+  position: relative;
+  margin-top: 1rem;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  
+  .background {
     height: 100%;
-        img{
-        width: 100%;
-        filter: brightness(40%);
-        border-radius: 10px;
-        }
+    img {
+      width: 100%;
+      filter: brightness(40%);
+      border-radius: 10px;
+      object-fit: cover;
     }
-    .content{
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        top: 0;
-        z-index: 3;
+  }
+  
+  .content {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 3;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+    
+    .title {
+      color: white;
+      h1 {
+        font-size: 2rem;
+        letter-spacing: 0.2rem;
+      }
+      p {
         text-align: center;
+        padding: 0 30vw;
+        margin-top: 0.5rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    .search {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: #ffffffce;
+      padding: 0.8rem;
+      border-radius: 0.5rem;
+      justify-content: center;
+      width: 100%;
+      max-width: 1200px;
+      
+      .container {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 1rem;
-        .title{
-            color: white;
-            h1{
-            font-size: 2rem;
-            letter-spacing: 0.2rem;
-            }
-
-            p{
-            text-align: center;
-            padding: 0 30vw;
-            margin-top: 0.5rem;
-            font-size: 1.2rem;
-            }
+        gap: 0.5rem;
+        margin: 0 0.5rem;
+        flex: 1;
+        min-width: 200px;
+        
+        label {
+          font-size: 1rem;
+          font-weight: 500;
+          color: #4385f7;
+          letter-spacing: 0.1rem;
+          width: 100%;
+          text-align: left;
         }
-
-        .search{
-        display: flex;
-        background-color: #ffffffce;
-        padding: 0.8rem;
-        border-radius: 0.5rem;
-        .container{
-        display: flex;
-            flex-direction: column;
-            justyfy-content: center;
-            align-items: center;
-            gap: 0.5rem;
-            margin: 0 0.5rem;
-            label{
-                font-size: 1rem;
-                font-weight: 500;
-                color: #4385f7;
-                letter-spacing: 0.1rem;
-                width: 250px;
-            }
-            input{
-                padding: 0.5rem;
-                border-radius: 0.5rem;
-                border: none;
-                outline: none;
-                width: 200px;
-            }
+        
+        input {
+          padding: 0.5rem;
+          border-radius: 0.5rem;
+          border: none;
+          outline: none;
+          width: 100%;
         }
-                  select {
+      }
+      
+      select {
         padding: 0.5rem;
         border-radius: 8px;
         border: 1px solid #e2e8f0;
         text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: normal;
+        overflow: hidden;
+        white-space: normal;
         outline: none;
-        width: 290px;
+        width: 100%;
         background: white;
         cursor: pointer;
         font-size: 0.9rem;
@@ -393,113 +408,176 @@ const Section = styled.section`
         }
       }
 
-      option {
+      input[type="date"] {
         padding: 0.5rem;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        outline: none;
+        width: 100%;
         background: white;
+        cursor: pointer;
+        font-size: 0.9rem;
         color: #4a5568;
         
-        &:checked {
-          background-color: #e0f2fe;
-          color: #0369a1;
+        &:focus {
+          border-color: #4385f7;
+          box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
         }
         
-        &:hover {
-          background-color: #f0f7ff !important;
+        &:disabled {
+          background-color: #f8fafc;
+          color: #cbd5e0;
+          cursor: not-allowed;
         }
       }
     }
 
-    /* Estilo para el input date */
-    input[type="date"] {
-      padding: 0.5rem;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
-      outline: none;
-      width: 200px;
-      background: white;
+    button {
+      --primary-color: rgb(65, 56, 238);
+      --secondary-color: #fff;
+      --hover-color: #111;
+      --arrow-width: 10px;
+      --arrow-stroke: 2px;
+      box-sizing: border-box;
+      border: 0;
+      border-radius: 20px;
+      color: var(--secondary-color);
+      padding: 0.5em 1.1em;
+      background: var(--primary-color);
+      display: flex;
+      transition: 0.2s background;
+      align-items: center;
+      gap: 0.6em;
+      font-weight: bold;
       cursor: pointer;
-      font-size: 0.9rem;
-      color: #4a5568;
-      
-      &:focus {
-        border-color: #4385f7;
-        box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.2);
+      margin-top: 0.5rem;
+
+      .arrow-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
       }
-      
-      &:disabled {
-        background-color: #f8fafc;
-        color: #cbd5e0;
-        cursor: not-allowed;
+
+      .arrow {
+        margin-top: 1px;
+        width: var(--arrow-width);
+        background: var(--primary-color);
+        height: var(--arrow-stroke);
+        position: relative;
+        transition: 0.2s;
+      }
+
+      .arrow::before {
+        content: "";
+        box-sizing: border-box;
+        position: absolute;
+        border: solid var(--secondary-color);
+        border-width: 0 var(--arrow-stroke) var(--arrow-stroke) 0;
+        display: inline-block;
+        top: -3px;
+        right: 3px;
+        transition: 0.2s;
+        padding: 3px;
+        transform: rotate(-45deg);
+      }
+
+      &:hover {
+        background-color: var(--hover-color);
+      }
+
+      &:hover .arrow {
+        background: var(--secondary-color);
+      }
+
+      &:hover .arrow:before {
+        right: 0;
       }
     }
   }
 
-button {
-
-  --primary-color:rgb(65, 56, 238);
-  --secondary-color: #fff;
-  --hover-color: #111;
-  --arrow-width: 10px;
-  --arrow-stroke: 2px;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 20px;
-  color: var(--secondary-color);
-  padding: 0.5em 1.1em;
-  background: var(--primary-color);
-  display: flex;
-  transition: 0.2s background;
-  align-items: center;
-  gap: 0.6em;
-  font-weight: bold;
-}
-
-button .arrow-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-button .arrow {
-  margin-top: 1px;
-  width: var(--arrow-width);
-  background: var(--primary-color);
-  height: var(--arrow-stroke);
-  position: relative;
-  transition: 0.2s;
-}
-
-button .arrow::before {
-  content: "";
-  box-sizing: border-box;
-  position: absolute;
-  border: solid var(--secondary-color);
-  border-width: 0 var(--arrow-stroke) var(--arrow-stroke) 0;
-  display: inline-block;
-  top: -3px;
-  right: 3px;
-  transition: 0.2s;
-  padding: 3px;
-  transform: rotate(-45deg);
-}
-
-button:hover {
-  background-color: var(--hover-color);
-}
-
-button:hover .arrow {
-  background: var(--secondary-color);
-}
-
-button:hover .arrow:before {
-  right: 0;
-}
-
-
-    }
-`;
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    min-height: auto;
     
+    .content {
+      position: relative;
+      padding: 1rem 0.5rem;
+      
+      .title {
+        h1 {
+          font-size: 1.2rem;
+          letter-spacing: 0.1rem;
+        }
+        p {
+          padding: 0 0.5rem;
+          font-size: 0.9rem;
+        }
+      }
+      
+      .search {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 0.8rem;
+        width: 100%;
+        
+        .container {
+          min-width: 100%;
+          margin: 0;
+          width: 100%;
+          
+          label {
+            font-size: 0.8rem;
+          }
+          
+          select, input {
+            font-size: 14px !important;
+            width: 100%;
+          }
+        }
+        
+        button {
+          width: 100%;
+          justify-content: center;
+          padding: 0.8rem;
+          font-size: 1rem;
+        }
+      }
+    }
+    
+    .background {
+      img {
+        height: 100vh;
+        object-fit: cover;
+        border-radius: 0;
+      }
+    }
+  }
 
+  /* 📱 TABLET */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .content {
+      .title {
+        h1 {
+          font-size: 1.6rem;
+        }
+        p {
+          padding: 0 10vw;
+          font-size: 1rem;
+        }
+      }
+      
+      .search {
+        flex-wrap: wrap;
+        padding: 1rem;
+        
+        .container {
+          min-width: 180px;
+          flex: 1 1 calc(50% - 1rem);
+        }
+      }
+    }
+  }
+`;
 
 const MensajeAlerta = styled.div`
   padding: 0.5rem;

@@ -210,6 +210,28 @@ const ReservasContainer = styled.div`
     font-weight: 500;
     text-align: center;
   }
+
+  .table-responsive-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1rem 0;
+    border-radius: 10px;
+  }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 1rem 0.5rem;
+    
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .table-responsive-wrap {
+      overflow-x: visible;
+      margin: 0.5rem 0;
+    }
+  }
 `;
 
 const ControlesFiltro = styled.div`
@@ -239,6 +261,33 @@ const ControlesFiltro = styled.div`
       width: 100%;
       background: transparent;
       color: #6c757d;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 0.8rem;
+    
+    .search-box, .filter-box {
+      min-width: 100%;
+      padding: 0.4rem 0.8rem;
+      
+      input, select {
+        font-size: 0.85rem;
+      }
+    }
+  }
+
+  /* 📱 TABLET */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .search-box, .filter-box {
+      min-width: 200px;
+      
+      input, select {
+        font-size: 0.9rem;
+      }
     }
   }
 `;
@@ -249,11 +298,81 @@ const TablaReservas = styled.table`
   border-spacing: 0 15px;
   
   th {
-    background: #a8d8ea; /* Azul pastel */
+    background: #a8d8ea;
     color: #5d5d5d;
     padding: 12px;
     text-align: left;
     font-weight: 500;
+  }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    border-spacing: 0 10px;
+    
+    thead {
+      display: none !important;
+    }
+    
+    tbody, tr, td {
+      display: block !important;
+    }
+    
+    tr {
+      margin-bottom: 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: white;
+      padding: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    td {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 0.5rem 0.8rem !important;
+      border-bottom: 1px solid #f3f4f6 !important;
+      text-align: right !important;
+      font-size: 0.85rem;
+      
+      &:last-child {
+        border-bottom: none !important;
+      }
+      
+      &::before {
+        content: attr(data-label) !important;
+        font-weight: 600 !important;
+        color: #14213d !important;
+        text-align: left !important;
+        flex-shrink: 0;
+        margin-right: 1rem;
+      }
+    }
+    
+    td:last-child {
+      flex-direction: column;
+      align-items: stretch !important;
+      gap: 0.3rem;
+      
+      .acciones {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100%;
+        
+        button {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  /* 📱 TABLET */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    th, td {
+      padding: 8px 10px !important;
+      font-size: 0.85rem !important;
+    }
   }
 `;
 
@@ -288,6 +407,13 @@ const Ticket = styled.tr`
     display: flex;
     gap: 10px;
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    &:hover {
+      transform: none !important;
+    }
+  }
 `;
 
 const BotonBase = styled.button`
@@ -305,10 +431,21 @@ const BotonBase = styled.button`
     transform: translateY(-2px);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 6px 10px;
+    font-size: 12px;
+    gap: 3px;
+    
+    svg {
+      font-size: 12px;
+    }
+  }
 `;
 
 const BotonVer = styled(BotonBase)`
-  background: #a8d8ea; /* Azul pastel */
+  background: #a8d8ea;
   color: #2c3e50;
   
   &:hover {
@@ -357,6 +494,22 @@ const DetalleItem = styled.div`
   span:last-child {
     color: #5d5d5d;
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.5rem 0;
+    
+    span:first-child {
+      font-size: 0.8rem;
+    }
+    
+    span:last-child {
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+  }
 `;
 
 const ModalOverlay = styled.div`
@@ -371,6 +524,13 @@ const ModalOverlay = styled.div`
   align-items: center;
   z-index: 1000;
   backdrop-filter: blur(5px);
+  padding: 1rem;
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 0.5rem;
+    align-items: flex-end;
+  }
 `;
 
 const ModalContainer = styled.div`
@@ -386,6 +546,19 @@ const ModalContainer = styled.div`
     from { opacity: 0; transform: translateY(-20px); }
     to { opacity: 1; transform: translateY(0); }
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    width: 100%;
+    max-height: 90vh;
+    border-radius: 15px 15px 0 0;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 `;
 
 const ModalHeader = styled.div`
@@ -396,6 +569,16 @@ const ModalHeader = styled.div`
   h3 {
     margin: 0;
     font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 1rem;
+    
+    h3 {
+      font-size: 0.95rem;
+    }
   }
 `;
 
@@ -403,6 +586,12 @@ const ModalBody = styled.div`
   padding: 1.5rem;
   max-height: 60vh;
   overflow-y: auto;
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 1rem;
+    max-height: 50vh;
+  }
 `;
 
 const ModalFooter = styled.div`
@@ -410,6 +599,11 @@ const ModalFooter = styled.div`
   display: flex;
   justify-content: flex-end;
   border-top: 1px solid #f0f0f0;
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 0.8rem 1rem;
+  }
 `;
 
 const BotonVolver = styled.button`
@@ -426,6 +620,14 @@ const BotonVolver = styled.button`
     background: #97c7d9;
     transform: translateY(-2px);
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    width: 100%;
+  }
 `;
+
 
 export default ReservasLineas;

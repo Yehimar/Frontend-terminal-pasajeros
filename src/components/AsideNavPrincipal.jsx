@@ -56,12 +56,42 @@ const AsideContainer = styled.aside`
   flex-direction: column;
   padding: 1.5rem;
   z-index: 100;
-  overflow-y: auto; 
+  overflow-y: auto;
+  transition: all 0.3s ease;
 
   img {
     width: 100px;
     height: 80px;
     border-radius: 50%;
+  }
+
+  @media (max-width: 767px) {
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0.6rem 1rem !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    margin-bottom: 0.5rem !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    img {
+      width: 35px !important;
+      height: 30px !important;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 1024px) {
+    width: 200px !important;
+    padding: 1rem !important;
+    
+    img {
+      width: 65px !important;
+      height: 55px !important;
+    }
   }
 `;
 
@@ -73,11 +103,45 @@ const LogoContainer = styled.div`
   h2 {
     color: #3b82f6;
     margin-bottom: 0.5rem;
+    font-size: 1.2rem;
   }
   
   p {
     color: #64748b;
     font-size: 0.9rem;
+  }
+
+  @media (max-width: 767px) {
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    flex: 1 !important;
+    
+    h2 {
+      font-size: 0.85rem !important;
+      margin-bottom: 0 !important;
+      white-space: nowrap !important;
+    }
+    
+    p {
+      display: none !important;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    padding-bottom: 1rem !important;
+    margin-bottom: 1rem !important;
+    
+    h2 {
+      font-size: 1rem !important;
+    }
+    
+    p {
+      font-size: 0.8rem !important;
+    }
   }
 `;
 
@@ -86,6 +150,19 @@ const NavMenu = styled.nav`
   flex-direction: column;
   gap: 0.5rem;
   flex: 1;
+
+  @media (max-width: 767px) {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 0.3rem !important;
+    flex: none !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    gap: 0.3rem !important;
+  }
 `;
 
 const NavItem = styled.a`
@@ -102,6 +179,33 @@ const NavItem = styled.a`
   &:hover {
     background: #f0f7ff;
     color: #3b82f6;
+  }
+
+
+  @media (max-width: 767px) {
+    padding: 0.35rem 0.7rem !important;
+    font-size: 0.7rem !important;
+    gap: 0.3rem !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    
+    svg {
+      font-size: 0.7rem !important;
+    }
+    
+    &:hover {
+      background: rgba(59, 130, 246, 0.15) !important;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    padding: 0.5rem 0.8rem !important;
+    font-size: 0.8rem !important;
+    
+    svg {
+      font-size: 0.85rem !important;
+    }
   }
 `;
 
@@ -121,7 +225,22 @@ const HorarioTerminal = styled.div`
     font-size: 0.9rem;
     margin-bottom: 0.3rem;
   }
+
+  @media (max-width: 767px) {
+    display: none !important;
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    padding-top: 1rem !important;
+    
+    h4 {
+      font-size: 0.8rem !important;
+    }
+    
+    p {
+      font-size: 0.75rem !important;
+    }
+  }
 `;
 
 export default AsideNavPrincipal;
- 

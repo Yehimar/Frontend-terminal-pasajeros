@@ -121,6 +121,16 @@ const ReservasContainer = styled.div`
     font-weight: 500;
     text-align: center;
   }
+
+  /* 📱 MÓVIL */
+  @media (max-width: 767px) {
+    padding: 1rem 0.5rem;
+    
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+  }
 `;
 
 const TablaReservas = styled.table`
@@ -129,11 +139,79 @@ const TablaReservas = styled.table`
   border-spacing: 0 15px;
   
   th {
-    background: #a8d8ea; /* Azul pastel */
+    background: #a8d8ea;
     color: #5d5d5d;
     padding: 12px;
     text-align: left;
     font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    border-spacing: 0 10px;
+    
+    thead {
+      display: none !important;
+    }
+    
+    tbody, tr, td {
+      display: block !important;
+    }
+    
+    tr {
+      margin-bottom: 1rem;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: white;
+      padding: 0.5rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    td {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 0.6rem 0.8rem !important;
+      border-bottom: 1px solid #f3f4f6 !important;
+      text-align: right !important;
+      font-size: 0.85rem;
+      
+      &:last-child {
+        border-bottom: none !important;
+      }
+      
+      &::before {
+        content: attr(data-label) !important;
+        font-weight: 600 !important;
+        color: #14213d !important;
+        text-align: left !important;
+        flex-shrink: 0;
+        margin-right: 1rem;
+      }
+    }
+    
+    .acciones {
+      display: flex !important;
+      gap: 0.5rem !important;
+      justify-content: flex-end !important;
+      flex-wrap: wrap !important;
+      
+      &::before {
+        content: "Acciones" !important;
+      }
+    }
+  }
+
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    th, td {
+      padding: 8px 10px !important;
+      font-size: 0.85rem !important;
+    }
+    
+    .acciones {
+      flex-direction: column !important;
+      gap: 0.3rem !important;
+    }
   }
 `;
 
@@ -168,6 +246,13 @@ const Ticket = styled.tr`
     display: flex;
     gap: 10px;
   }
+
+
+  @media (max-width: 767px) {
+    &:hover {
+      transform: none !important;
+    }
+  }
 `;
 
 const BotonBase = styled.button`
@@ -185,10 +270,21 @@ const BotonBase = styled.button`
     transform: translateY(-2px);
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   }
+
+
+  @media (max-width: 767px) {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    gap: 3px !important;
+    
+    svg {
+      font-size: 12px !important;
+    }
+  }
 `;
 
 const BotonModificar = styled(BotonBase)`
-  background: #f8e58c; /* Amarillo pastel */
+  background: #f8e58c;
   color: #8a6d3b;
   
   &:hover {
@@ -197,7 +293,7 @@ const BotonModificar = styled(BotonBase)`
 `;
 
 const BotonCancelar = styled(BotonBase)`
-  background: #f5b5b5; /* Rosa pastel */
+  background: #f5b5b5;
   color: #a94442;
   
   &:hover {

@@ -313,73 +313,194 @@ export default function Rutas() {
       />
   </>
 }
-
 const Section = styled.section`
-    .datos{
+    padding: 1rem;
+    
+    .datos {
         display: flex;
         flex-direction: column;
-        justyfy-content: center;
+        justify-content: center;
         align-items: center;
-        withh: 100%;
+        width: 100%;
         gap: 10px;
         margin: 20px;
     }
 
     .unidad-fija {
-  position: absolute;
-  left: 150px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #4a5568;
-  font-size: 0.9rem;
-  pointer-events: none;
-}
+        position: absolute;
+        left: 150px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #4a5568;
+        font-size: 0.9rem;
+        pointer-events: none;
+    }
 
-.unidad-fija-start {
- position: absolute;
-  left: 120px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #4a5568;
-  font-size: 0.9rem;
-  pointer-events: none;
-}
+    .unidad-fija-start {
+        position: absolute;
+        left: 120px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #4a5568;
+        font-size: 0.9rem;
+        pointer-events: none;
+    }
 
+    .table-responsive-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.5rem 0;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
 
-    .rutas{
-display: flex;
-justify-content: center;
-margin: 2rem 0 3rem;
-
-ul{
-    display: flex;
-    list-style: none;
-    gap: 1rem;
-    background: #f5f5f5;
-    padding: 0.5rem;
-    border-radius: 50px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-
-    li{
-        padding: 0.8rem 2rem;
-        cursor: pointer;
-        border-radius: 50px;
-        transition: all 0.3s ease;
-        font-weight: 500;
-        color: #555;
-
-        &:hover {
-            background: #e0e0e0;
+    @media (max-width: 767px) {
+        padding: 0.5rem;
+        
+        .card {
+            margin-bottom: 1rem;
+        }
+        
+        .card-header {
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 0.5rem;
+        }
+        
+        .input-group {
+            flex-wrap: wrap;
+            
+            .input-group-text {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+                min-width: 100px;
+            }
+            
+            .form-control {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.5rem;
+            }
+            
+            .unidad-fija,
+            .unidad-fija-start {
+                display: none;
+            }
+        }
+        
+        .card-footer {
+            padding: 0.5rem;
+            
+            .btn {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.8rem;
+                width: 100%;
+                margin: 0.2rem 0 !important;
+            }
+            
+            div {
+                display: flex;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+        
+        /* TABLA RESPONSIVE - Convertir en tarjetas */
+        .table-responsive-wrap {
+            overflow-x: visible;
+            margin: 1rem 0;
+        }
+        
+        .table {
+            thead {
+                display: none !important;
+            }
+            
+            tbody, tr, td {
+                display: block !important;
+            }
+            
+            tr {
+                margin-bottom: 1rem;
+                border: 1px solid #e5e7eb;
+                border-radius: 10px;
+                background: white;
+                padding: 0.5rem;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+            
+            td {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                padding: 0.5rem 0.8rem !important;
+                border-bottom: 1px solid #f3f4f6 !important;
+                text-align: right !important;
+                font-size: 0.85rem;
+                
+                &:last-child {
+                    border-bottom: none !important;
+                }
+                
+                &::before {
+                    content: attr(data-label) !important;
+                    font-weight: 600 !important;
+                    color: #14213d !important;
+                    text-align: left !important;
+                    flex-shrink: 0;
+                    margin-right: 1rem;
+                }
+            }
+            
+            td:last-child {
+                flex-direction: column;
+                align-items: stretch !important;
+                gap: 0.3rem;
+                
+                .btn-group {
+                    display: flex;
+                    gap: 0.3rem;
+                    width: 100%;
+                    
+                    .btn {
+                        flex: 1;
+                        font-size: 0.75rem;
+                        padding: 0.3rem;
+                    }
+                }
+            }
         }
     }
 
-    .active{
-        background:rgb(60, 31, 224);
-        color: white;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    @media (min-width: 768px) and (max-width: 1024px) {
+        padding: 1rem;
+        
+        .input-group {
+            .input-group-text {
+                font-size: 0.9rem;
+                min-width: 120px;
+            }
+            
+            .form-control {
+                font-size: 0.9rem;
+            }
+        }
+        
+        .table {
+            font-size: 0.85rem;
+            
+            th, td {
+                padding: 0.5rem !important;
+            }
+            
+            .btn-group .btn {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
     }
-}
-}
 `;
 
 const MensajeAlerta = styled.div`

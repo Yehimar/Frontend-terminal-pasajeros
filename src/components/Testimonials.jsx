@@ -54,36 +54,153 @@ export default function Testimonials() {
 }
 
 const Section = styled.section`
-    margin: 5rem 0;
-    .tittle{
-        text-align: center;
-        margin-bottom: 2rem;
+  margin: 5rem 0;
+  padding: 0 2rem;
+  
+  .tittle {
+    text-align: center;
+    margin-bottom: 2rem;
+    
+    h2 {
+      font-size: 2.5rem;
+      color: #2a2a2a;
+      font-weight: 600;
     }
-    .testimonios{
+  }
+  
+  .testimonios {
     display: flex;
     justify-content: center;
     margin: 0 2rem;
     gap: 2rem;
-    .testimonio{
-    background-color: aliceblue;
-    padding: 2rem;
-    border-radius: 0.5rem;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    &:hover{
+    
+    .testimonio {
+      background-color: aliceblue;
+      padding: 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      flex: 1;
+      max-width: 400px;
+      
+      &:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
-    }
-    .info{
+      }
+      
+      p {
+        font-size: 1rem;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 1rem;
+      }
+      
+      .info {
         display: flex;
         align-items: center;
         justify-content: flex-start;
         margin-top: 1rem;
-        img{
-        height: 3rem;
-        border-radius: 3rem;
+        gap: 1rem;
+        
+        img {
+          height: 3rem;
+          width: 3rem;
+          border-radius: 50%;
+          object-fit: cover;
         }
+        
+        .name {
+          h4 {
+            margin: 0;
+            color: #333;
+            font-size: 1rem;
+          }
+          
+          span {
+            color: #888;
+            font-size: 0.85rem;
+          }
+        }
+      }
     }
-    }    
+  }
+
+  /* ============================================
+     📱 RESPONSIVE - MÓVIL
+     ============================================ */
+  @media (max-width: 767px) {
+    margin: 2rem 0;
+    padding: 0 0.5rem;
+    
+    .tittle {
+      margin-bottom: 1.5rem;
+      
+      h2 {
+        font-size: 1.5rem;
+      }
     }
+    
+    .testimonios {
+      flex-direction: column;
+      margin: 0;
+      gap: 1.5rem;
+      align-items: center;
+      
+      .testimonio {
+        max-width: 100%;
+        width: 100%;
+        padding: 1.5rem;
+        
+        p {
+          font-size: 0.9rem;
+        }
+        
+        .info {
+          img {
+            height: 2.5rem;
+            width: 2.5rem;
+          }
+          
+          .name {
+            h4 {
+              font-size: 0.9rem;
+            }
+            
+            span {
+              font-size: 0.8rem;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* ============================================
+     📱 RESPONSIVE - TABLET
+     ============================================ */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    margin: 3rem 0;
+    padding: 0 1.5rem;
+    
+    .tittle {
+      h2 {
+        font-size: 2rem;
+      }
+    }
+    
+    .testimonios {
+      gap: 1.5rem;
+      margin: 0 1rem;
+      
+      .testimonio {
+        padding: 1.5rem;
+        max-width: 350px;
+        
+        p {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
 `;
+

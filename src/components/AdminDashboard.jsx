@@ -66,6 +66,10 @@ const AdminDashboard = () => {
 };
 
 const Section = styled.section`
+  padding: 0 2rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
   .rutas {
     display: flex;
     justify-content: center;
@@ -87,6 +91,7 @@ const Section = styled.section`
         transition: all 0.3s ease;
         font-weight: 500;
         color: #555;
+        white-space: nowrap;
 
         &:hover {
           background: #e0e0e0;
@@ -100,6 +105,54 @@ const Section = styled.section`
       }
     }
   }
+
+  .contenido {
+    width: 100%;
+  }
+
+  @media (max-width: 767px) {
+    padding: 0 0.5rem 1rem;
+    
+    .rutas {
+      margin: 1rem 0 1.5rem;
+      
+      ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        border-radius: 16px;
+        padding: 0.5rem;
+        gap: 0.5rem;
+        width: 100%;
+        
+        li {
+          padding: 0.5rem 1rem;
+          font-size: 0.8rem;
+          white-space: nowrap;
+          flex: 1;
+          text-align: center;
+          min-width: 60px;
+        }
+      }
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    padding: 0 1rem 1.5rem;
+    
+    .rutas {
+      margin: 1.5rem 0 2rem;
+      
+      ul {
+        gap: 0.5rem;
+        
+        li {
+          padding: 0.6rem 1.5rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
 `;
+
 
 export default AdminDashboard;

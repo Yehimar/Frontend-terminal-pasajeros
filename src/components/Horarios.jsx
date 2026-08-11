@@ -263,55 +263,207 @@ export default function Horarios() {
 }
 
 const Section = styled.section`
-    .datos{
+    padding: 1rem;
+
+    .datos {
         display: flex;
         flex-direction: column;
-        justyfy-content: center;
+        justify-content: center;
         align-items: center;
-        withh: 100%;
+        width: 100%;
         gap: 10px;
         margin: 20px;
+    }
+
+    .table-responsive-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 1.5rem 0;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+
+    @media (max-width: 767px) {
+        padding: 0.5rem;
+        
+        .card {
+            margin-bottom: 1rem;
+        }
+        
+        .card-header {
+            font-size: 1rem;
+            padding: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 0.5rem;
+        }
+        
+        .input-group {
+            flex-wrap: wrap;
+            
+            .input-group-text {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.5rem;
+                min-width: 80px;
+            }
+            
+            .form-control {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.5rem;
+            }
+        }
+        
+        .card-footer {
+            padding: 0.5rem;
+            
+            .btn {
+                font-size: 0.85rem;
+                padding: 0.3rem 0.8rem;
+                width: 100%;
+                margin: 0.2rem 0 !important;
+            }
+            
+            div {
+                display: flex;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+        
+        .table-responsive-wrap {
+            overflow-x: visible;
+            margin: 1rem 0;
+        }
+        
+        .table {
+            thead {
+                display: none !important;
+            }
+            
+            tbody, tr, td {
+                display: block !important;
+            }
+            
+            tr {
+                margin-bottom: 1rem;
+                border: 1px solid #e5e7eb;
+                border-radius: 10px;
+                background: white;
+                padding: 0.5rem;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            }
+            
+            td {
+                display: flex !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                padding: 0.5rem 0.8rem !important;
+                border-bottom: 1px solid #f3f4f6 !important;
+                text-align: right !important;
+                font-size: 0.85rem;
+                
+                &:last-child {
+                    border-bottom: none !important;
+                }
+                
+                &::before {
+                    content: attr(data-label) !important;
+                    font-weight: 600 !important;
+                    color: #14213d !important;
+                    text-align: left !important;
+                    flex-shrink: 0;
+                    margin-right: 1rem;
+                }
+            }
+            
+            td:last-child {
+                flex-direction: column;
+                align-items: stretch !important;
+                gap: 0.3rem;
+                
+                .btn-group {
+                    display: flex;
+                    gap: 0.3rem;
+                    width: 100%;
+                    
+                    .btn {
+                        flex: 1;
+                        font-size: 0.75rem;
+                        padding: 0.3rem;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (min-width: 768px) and (max-width: 1024px) {
+        padding: 1rem;
+        
+        .input-group {
+            .input-group-text {
+                font-size: 0.9rem;
+                min-width: 100px;
+            }
+            
+            .form-control {
+                font-size: 0.9rem;
+            }
+        }
+        
+        .table {
+            font-size: 0.85rem;
+            
+            th, td {
+                padding: 0.5rem !important;
+            }
+            
+            .btn-group .btn {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
     }
 `;
 
 const MensajeAlerta = styled.div`
-  padding: 0.5rem;
-  
-  h4 {
-    margin: 0 0 0.5rem 0;
-    color: #5d5d5d;
-    font-weight: 500;
-  }
-  
-  p {
-    margin: 0 0 1rem 0;
-    color: #7a7a7a;
-    font-size: 0.9rem;
-  }
-  
-  .botones-alerta {
-    display: flex;
-    gap: 0.5rem;
-    justify-content: flex-end;
+    padding: 0.5rem;
     
-    button {
-      border: none;
-      padding: 0.3rem 0.8rem;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 0.8rem;
-      
-      &:first-child {
-        background: #a8d8ea;
-        color: #2c3e50;
-      }
-      
-      &:last-child {
-        background: #f5b5b5;
-        color: #a94442;
-      }
+    h4 {
+        margin: 0 0 0.5rem 0;
+        color: #5d5d5d;
+        font-weight: 500;
     }
-  }
+    
+    p {
+        margin: 0 0 1rem 0;
+        color: #7a7a7a;
+        font-size: 0.9rem;
+    }
+    
+    .botones-alerta {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        
+        button {
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            
+            &:first-child {
+                background: #a8d8ea;
+                color: #2c3e50;
+            }
+            
+            &:last-child {
+                background: #f5b5b5;
+                color: #a94442;
+            }
+        }
+    }
 `;
-
 

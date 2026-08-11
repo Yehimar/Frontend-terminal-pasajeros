@@ -64,13 +64,29 @@ const Section = styled.section`
       transform: translateY(-10px);
       box-shadow: 0 5px 15px rgba(0,0,0,0.35);
     }
-  } /* <-- Esta llave faltaba cerrar aquí */
+  }
 
   .icon {
     img {
-      width: 40px; /* Ajustado a 40px para que resalte bien */
+      width: 40px;
       height: 40px;
       object-fit: contain;
     }
   }
-`
+
+  @media (max-width: 767px) {
+    padding: 2rem 0.5rem;
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+    
+    .service {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 3rem 1rem;
+    gap: 1.5rem;
+  }
+`;
