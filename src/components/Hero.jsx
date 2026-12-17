@@ -495,7 +495,7 @@ const Section = styled.section`
     }
   }
 
-  /* 📱 MÓVIL */
+
   @media (max-width: 767px) {
     min-height: auto;
     
@@ -553,7 +553,6 @@ const Section = styled.section`
     }
   }
 
-  /* 📱 TABLET */
   @media (min-width: 768px) and (max-width: 1024px) {
     .content {
       .title {

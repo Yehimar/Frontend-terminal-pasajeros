@@ -125,9 +125,6 @@ const Section = styled.section`
     }
   }
 
-  /* ============================================
-     📱 RESPONSIVE - MÓVIL
-     ============================================ */
   @media (max-width: 767px) {
     margin: 2rem 0;
     padding: 0 0.5rem;
@@ -175,9 +172,6 @@ const Section = styled.section`
     }
   }
 
-  /* ============================================
-     📱 RESPONSIVE - TABLET
-     ============================================ */
   @media (min-width: 768px) and (max-width: 1024px) {
     margin: 3rem 0;
     padding: 0 1.5rem;

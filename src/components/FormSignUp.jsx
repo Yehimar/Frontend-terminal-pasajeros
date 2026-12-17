@@ -24,7 +24,7 @@ const FormSignUp = () => {
 async function handleSubmit(e) {
   e.preventDefault();
   showLoader();
-  console.log("Datos enviados al backend:", { nombre, email, telefono, username, contraseña }); 
+  console.log("Datos enviados al backend"); 
   try {
     const response = await fetch(`${API_URL}signup`, {
       method: "POST",
